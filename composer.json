@@ -1,0 +1,19 @@
+{
+    "name": "novvor/identity-contracts",
+    "description": "Versioned wire contracts shared by Novvor Cloud Identity and its consumers.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Novvor\\IdentityContracts\\": "src/"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "scripts": {
+        "test": "php tests/smoke.php"
+    }
+}
