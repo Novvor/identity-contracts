@@ -29,9 +29,9 @@ final class ContractsTest extends TestCase
 
     public function test_metadata_preserves_supported_versions_and_features(): void
     {
-        $metadata = new IdentityContractMetadata('1.0', '1.0.0', [1], ['backchannel_logout']);
+        $metadata = new IdentityContractMetadata('1.0', '1.0.0', [1], ['backchannel_logout' => true]);
 
         self::assertSame([1], $metadata->supportedSdkMajorVersions);
-        self::assertContains('backchannel_logout', $metadata->features);
+        self::assertTrue($metadata->features['backchannel_logout']);
     }
 }

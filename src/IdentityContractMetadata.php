@@ -6,7 +6,7 @@ final readonly class IdentityContractMetadata
 {
     /**
      * @param list<int> $supportedSdkMajorVersions
-     * @param list<string> $features
+     * @param array<string, bool> $features
      */
     public function __construct(
         public string $contractVersion,
