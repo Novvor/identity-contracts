@@ -4,8 +4,10 @@ namespace Novvor\IdentityContracts;
 
 final readonly class IdentityContractMetadata
 {
-    /** @param array<int, int> $supportedSdkMajorVersions */
-    /** @param array<string, bool> $features */
+    /**
+     * @param list<int> $supportedSdkMajorVersions
+     * @param list<string> $features
+     */
     public function __construct(
         public string $contractVersion,
         public string $minimumSdkVersion,

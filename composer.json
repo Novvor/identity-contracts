@@ -2,9 +2,13 @@
     "name": "novvor/identity-contracts",
     "description": "Versioned wire contracts shared by Novvor Cloud Identity and its consumers.",
     "type": "library",
-    "license": "proprietary",
+    "license": "Apache-2.0",
     "require": {
         "php": "^8.2"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
     },
     "autoload": {
         "psr-4": {
@@ -14,6 +18,7 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "scripts": {
-        "test": "php tests/smoke.php"
+        "analyse": "phpstan analyse --no-progress",
+        "test": "phpunit"
     }
 }
