@@ -6,6 +6,7 @@ namespace Novvor\IdentityContracts\Tests;
 
 use Novvor\IdentityContracts\ClaimNames;
 use Novvor\IdentityContracts\IdentityContractMetadata;
+use Novvor\IdentityContracts\OidcSecurityProfile;
 use Novvor\IdentityContracts\IdentityErrorCode;
 use Novvor\IdentityContracts\MfaAssurance;
 use PHPUnit\Framework\TestCase;
@@ -33,5 +34,12 @@ final class ContractsTest extends TestCase
 
         self::assertSame([1], $metadata->supportedSdkMajorVersions);
         self::assertTrue($metadata->features['backchannel_logout']);
+    }
+
+    public function test_high_assurance_profile_is_a_stable_wire_contract(): void
+    {
+        self::assertSame('novvor-high-assurance-v1', OidcSecurityProfile::HIGH_ASSURANCE_V1);
+        self::assertContains('private_key_jwt', OidcSecurityProfile::HIGH_ASSURANCE_FEATURES);
+        self::assertContains('dpop', OidcSecurityProfile::HIGH_ASSURANCE_FEATURES);
     }
 }
